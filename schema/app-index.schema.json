@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://monolex.ai/schemas/kernel-app-index-v1.json",
+  "title": "Kernel application index",
+  "type": "object",
+  "required": ["schema_version", "id", "app", "window", "targets", "workflows"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "app": {
+      "type": "object",
+      "required": ["name", "match"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "match": { "type": "string", "minLength": 1 },
+        "bundle_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "window": {
+      "type": "object",
+      "required": ["width", "height", "placement", "regions", "anchors"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 640 },
+        "height": { "type": "integer", "minimum": 480 },
+        "placement": { "enum": ["center", "fixed"] },
+        "display": { "type": "integer", "minimum": 1 },
+        "position": {
+          "type": "array",
+          "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "regions": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/rect" }
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/point" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "identifier": { "type": "string" },
+          "label": { "type": "string" },
+          "role": { "type": "string" },
+          "fallback": { "$ref": "#/$defs/point" }
+        },
+        "minProperties": 1,
+        "additionalProperties": false
+      }
+    },
+    "workflows": { "type": "object" },
+    "performance": { "type": "object" }
+  },
+  "$defs": {
+    "rect": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer" },
+        { "type": "integer" },
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 1 }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "point": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "applications": {
+    "whatsapp": {
+      "schema_version": 1,
+      "id": "whatsapp",
+      "app": {
+        "name": "WhatsApp",
+        "match": "whatsapp",
+        "bundle_id": "net.whatsapp.WhatsApp"
+      },
+      "window": {
+        "width": 1280,
+        "height": 800,
+        "placement": "center",
+        "display": 2,
+        "regions": {
+          "navigation": [
+            0,
+            0,
+            68,
+            800
+          ],
+          "chat_list": [
+            68,
+            92,
+            375,
+            708
+          ],
+          "chat_search": [
+            68,
+            42,
+            375,
+            50
+          ],
+          "chat_header": [
+            444,
+            0,
+            836,
+            48
+          ],
+          "message_body": [
+            444,
+            48,
+            836,
+            700
+          ],
+          "composer": [
+            444,
+            748,
+            836,
+            52
+          ],
+          "profile_body": [
+            507,
+            160,
+            467,
+            481
+          ]
+        },
+        "anchors": {
+          "chat_search": [
+            255,
+            68
+          ],
+          "chat_list_scroll": [
+            255,
+            500
+          ],
+          "message_scroll": [
+            862,
+            400
+          ],
+          "profile_scroll": [
+            740,
+            572
+          ],
+          "profile_done": [
+            944,
+            625
+          ]
+        }
+      },
+      "targets": {
+        "chats": {
+          "label": "Chats",
+          "role": "AXButton"
+        },
+        "new_chat": {
+          "identifier": "NavigationBar_NewChatButton",
+          "label": "New Chat"
+        },
+        "clear_search": {
+          "identifier": "TokenizedSearchBar_DeleteButton",
+          "label": "Clear text"
+        },
+        "search_result": {
+          "identifier": "ChatListSearchView_ChatResult",
+          "role": "AXButton"
+        },
+        "header": {
+          "identifier": "NavigationBar_HeaderViewButton",
+          "role": "AXButton"
+        },
+        "composer": {
+          "identifier": "ChatBar_ComposerTextView",
+          "label": "Compose message"
+        },
+        "export_chat": {
+          "label": "Export chat",
+          "role": "AXButton"
+        },
+        "without_media": {
+          "label": "Without media",
+          "role": "AXButton"
+        },
+        "done": {
+          "label": "Done",
+          "role": "AXButton",
+          "fallback": [
+            944,
+            625
+          ]
+        }
+      },
+      "workflows": {
+        "inbox": {
+          "read": "accessibility elements",
+          "ocr": false,
+          "reason": "Visible chat rows expose exact labels, unread counts, previews, senders, and timestamps through AX."
+        },
+        "select_chat": {
+          "order": [
+            "already-active exact header",
+            "visible AX rows",
+            "native AX page action to list top",
+            "background AX sweep",
+            "verified exact header"
+          ],
+          "guard": "NavigationBar_HeaderViewButton must equal the requested chat"
+        },
+        "read_messages": {
+          "read": "targeted OCR",
+          "region": "message_body",
+          "pagination": "focus-preserving calibrated scroll upward, stop on repeated page fingerprints, then return to the latest page"
+        },
+        "export_chat": {
+          "order": [
+            "verify header",
+            "open header",
+            "fixed panel scroll",
+            "AX Export chat",
+            "AX Without media",
+            "archive guard"
+          ],
+          "guard": "new archive filename, _chat.txt presence, and unique SHA-256"
+        },
+        "reply": {
+          "order": [
+            "select chat",
+            "verify header",
+            "set composer",
+            "verify composer",
+            "explicit send"
+          ],
+          "send_requires_flag": true
+        }
+      },
+      "performance": {
+        "preferred_observation": [
+          "elements",
+          "targeted read-text",
+          "targets only for discovery"
+        ],
+        "avoid_in_hot_loop": [
+          "full-display OCR",
+          "full targets fusion",
+          "full AX tree"
+        ],
+        "notes": "Measured on a 1280x800 WhatsApp window: AX elements about 0.26s, targeted message OCR about 0.43s, fused targets about 0.97s."
+      }
+    }
+  },
+  "source_sha256": {
+    "whatsapp": "358ea584e3f6e88cf86d09f70bb01508f08d0557d829c7fcec77f2518791db8a"
+  }
+}

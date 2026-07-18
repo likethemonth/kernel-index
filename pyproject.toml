@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kernel-app-index"
+version = "0.1.0"
+description = "Deterministic app indexes and fast Kernel CLI workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+
+[project.scripts]
+kernel-index = "kernel_index.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kernel_index*"]
